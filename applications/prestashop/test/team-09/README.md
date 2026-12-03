@@ -19,6 +19,8 @@
 
 ## 证据与自动化范围
 
+- [八条用例的实测截图与断言日志](evidence/README.md)
+
 - **Windows 团队原记录。** 测试对象为 `cfacdb1`，Windows、Node.js 24.14.0、Playwright 1.58.2、Chromium。两轮覆盖 PS09-01 至 PS09-05，每轮使用新内存数据库，每条用例使用独立浏览器上下文。原 PS09-05 自动化只比较确认页订单号。
 - **macOS 官方启动脚本复验。** 2026-12-03，在 `team-09-prestashop` 的 `81f6929` 上使用 macOS、Node.js 24.14.0、Playwright 1.57.0、Chromium，以原始课程种子和 `DATABASE_URL=:memory:` 运行 `sh start.sh --skip-build`。活动清单的 8 条各复现两轮。PS09-05 另外在界面读取两次模拟结账前后的订单历史，补齐 Windows 原测试未读的历史条目数。
 - **版本化批测覆盖。** [原团队脚本](team-09.spec.ts) 和 [配置](playwright.config.ts) 仍仅运行 PS09-01 至 PS09-05。PS09-02 的鼠标对照、PS09-05 的历史断言、PS09-06 至 PS09-08 的自动化来自 macOS 临时或独立 runner，还未并入团队批测，跨平台自动化仍待验证。各文档提供手工复现步骤。

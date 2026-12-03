@@ -1,0 +1,4 @@
+{"round": 1, "id": "PS09-03", "kind": "original", "status": "ASSERTION_DIFFERENCE", "reason": "The global submenu should remain available on the parent category\n\nfalse !== true\n", "evidence": {"homeMen": true, "parentMen": false, "bodyMen": true}}
+{"round": 2, "id": "PS09-03", "kind": "original", "status": "ASSERTION_DIFFERENCE", "reason": "The global submenu should remain available on the parent category\n\nfalse !== true\n", "evidence": {"homeMen": true, "parentMen": false, "bodyMen": true}}
+
+{"round": 1, "id": "PS09-03", "kind": "original", "status": "ASSERTION_DIFFERENCE", "reason": "The global submenu should remain available on the parent category\n\nfalse !== true\n", "evidence": {"homeMen": true, "parentMen": false, "bodyMen": true}}

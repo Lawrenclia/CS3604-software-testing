@@ -24,3 +24,8 @@
 **实际**　两轮独立运行均复现。Delivery 单选框未显示，界面回到了 Payment。
 
 [查看 PS09-04 自动化断言](team-09.spec.ts#L41)
+
+## 实测证据
+
+- [两轮原始复验及截图补跑日志](evidence/ps09-04.jsonl)
+- [查看实测截图](evidence/ps09-04.jpg)
