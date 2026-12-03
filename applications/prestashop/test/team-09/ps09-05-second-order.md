@@ -1,16 +1,18 @@
-# PS09-05 独立完成第二次购买却收到原订单号
+# PS09-05 第二次独立完成结账后，订单历史未新增记录
 
-**需求依据**　REQ-5.6，见[课程需求](../../requirements/requirements.yaml)。
+## 测试方法与需求
 
-**白盒设计**　backend/src/slices/store.ts 的订单创建处理器在 same 分支清空购物车并返回匹配的既有订单。
+**需求依据：** [REQ-5.6](../../requirements/requirements.yaml#L1448)。
 
-**新增覆盖**　REQ-5.6.spec.ts 检查一次购买的订单号和确认页。这里从首单成功后的空购物车发起第二笔购买，两次结账的商品、地址和金额都相同，并在每次结账后核对订单历史。
+**白盒选例：** [store.ts](../../backend/src/slices/store.ts) 的订单创建处理器在 `same` 分支清空购物车并返回匹配的既有订单。
 
-## 前置条件
+## 与基线的区别
 
-使用课程账号 prestashop_checkout_6_7_user@example.com，初始地址簿、购物车为空，账号此前未购买本用例商品。 使用提交 `cfacdb1` 的课程种子数据。环境与重置方法见[运行说明](README.md#运行方法)。课程测试密码见[基线 login 函数](../baseline/helpers.ts)。Home 地址填写 Alias 为 Home，First name 为 Store，Last name 为 User，Address 为 1 Commerce Road，Postal code 为 200000，City 为 Shanghai，Country 为 China，Phone 为 13800000020。
+[REQ-5.6 基线](../baseline/REQ-5.6.spec.ts) 检查一次购买的订单号和确认页。这里从首单成功后的空购物车发起第二笔购买，两次结账的商品、地址和金额都相同，并在每次结账后核对订单历史。
 
-## 复现步骤
+## 前置条件与复现步骤
+
+使用课程账号 prestashop_checkout_6_7_user@example.com，初始地址簿、购物车为空，账号此前未购买本用例商品。使用提交 `cfacdb1` 的课程种子数据。环境与重置方法见[运行说明](README.md#运行方法)。课程测试密码见[基线 login 函数](../baseline/helpers.ts)。Home 地址填写 Alias 为 Home，First name 为 Store，Last name 为 User，Address 为 1 Commerce Road，Postal code 为 200000，City 为 Shanghai，Country 为 China，Phone 为 13800000020。
 
 仅在独立回环课堂实例中执行两次模拟结账。
 
@@ -21,9 +23,11 @@
 
 ## 预期与实测
 
-**预期**　两次独立完成结账应得到不同的确认页编号，每次都应增加一条订单历史。若以空历史开始，数量应为 `0 → 1 → 2`。
+**预期：** REQ-5.6 描述结账创建新订单并分配编号。由此推断两次独立结账应分别留下订单记录，历史从 `0 → 1 → 2`；确认页应分别显示各自编号。
 
-**Windows 团队原记录。** 在 `cfacdb1` 上用 Playwright 1.58.2 和 Chromium 独立跑两轮。第一轮两次确认页均为 `PS-MUWMNE83736`，第二轮两次均为 `PS-MUWMND1P230`。原脚本断言确认页编号。
+**实测：** 两轮 macOS 复验的订单历史均为 `0 → 1 → 1`。第二次未新增记录，同时确认页显示了与第一次相同的编号。
+
+**Windows 团队原记录。** 在 `cfacdb1` 上用 Playwright 1.58.2 和 Chromium 独立跑两轮。第一轮两次确认页均为 `PS-MUWMNE83736`，第二轮两次均为 `PS-MUWMND1P230`。原脚本只核对确认页编号；订单历史由下方 macOS 复验单独记录。
 
 **macOS 补证。** 2026-12-03 在 `81f6929` 上，经 `sh start.sh` 启动独立回环实例并使用原始课堂种子和新内存数据库，跑两轮。每轮均确认首次结账后购物车为空，再重新加入商品并完成第二次模拟结账。
 
@@ -33,9 +37,10 @@
 | 结账前 → 第一次后 → 第二次后的历史条目数 | `0 → 1 → 1` | `0 → 1 → 1` |
 | 第二次后订单历史 | 未新增条目，仍显示首次结账后的记录 | 同左 |
 
-独立参考实现未核验。[查看 PS09-05 原团队确认页编号断言](team-09.spec.ts#L52)
+独立参考实现未核验。
 
 ## 实测证据
 
+- [原团队确认页编号断言](team-09.spec.ts#L52)
 - [两轮原始复验及截图补跑日志](evidence/ps09-05.jsonl)
 - [查看实测截图](evidence/ps09-05.jpg)
